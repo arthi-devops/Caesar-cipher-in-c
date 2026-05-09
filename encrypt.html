@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CipherLink Encrypt</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="bg-shape shape-1"></div>
+<div class="bg-shape shape-2"></div>
+
+<div class="container">
+
+<header>
+<div class="logo">Cipher<span>Link</span></div>
+<p class="tagline">Military-grade Caesar encryption</p>
+</header>
+
+<div class="main-content">
+
+<div class="text-section">
+
+<h1>Protect your <span>Privacy.</span></h1>
+
+<p>
+Encode your sensitive messages with our high-speed dispatch protocol.
+Fast. Secure. Unbreakable (almost 😉).
+</p>
+
+<textarea id="plainText" placeholder="Enter message here..."></textarea>
+
+<div class="input-group">
+
+<div>
+<label>SHIFT</label><br>
+<input type="number" id="key" min="1" max="25" value="3">
+</div>
+
+<button class="btn-primary" onclick="encrypt()">
+ENCRYPT NOW 🔐
+</button>
+
+</div>
+
+<div id="output" class="result-box"></div>
+
+</div>
+
+<div class="visual-side">
+
+<div class="cyber-circle">
+<div class="inner-icon">🔒</div>
+<div class="rotating-ring"></div>
+</div>
+
+<div class="stat-badge">
+SECURE 256-BIT VIBE
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="encrypt.js"></script>
+
+</body>
+</html>

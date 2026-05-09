@@ -1,0 +1,286 @@
+/* Styling the Number Input */
+/* Decorative Dots & Lines */
+.dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--accent-pink);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-pink);
+}
+
+.line {
+    position: absolute;
+    height: 1px;
+    background: rgba(255, 46, 151, 0.2);
+}
+
+/* Tagline */
+.tagline {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+/* Visual Side Elements */
+.visual-side {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cyber-circle {
+    width: 200px;
+    height: 200px;
+    border: 2px dashed rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.rotating-ring {
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    border: 2px solid var(--accent-pink);
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: rotate 10s linear infinite;
+}
+
+.stat-badge {
+    margin-top: 30px;
+    background: rgba(255,255,255,0.05);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Fix the error appearance */
+.result-box {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    border-left: 4px solid var(--accent-pink);
+}
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+input[type="number"] {
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 10px;
+    color: white;
+    width: 80px;
+    outline: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Nav link styling */
+.nav-link {
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.nav-link:hover {
+    opacity: 1;
+    color: var(--accent-pink);
+}
+
+.icon-lock {
+    font-size: 80px;
+    filter: drop-shadow(0 0 20px #6200ea);
+}
+:root {
+    --bg-dark: #2d0b5a;
+    --bg-light: #4e148c;
+    --accent-pink: #ff2e97;
+    --text-white: #ffffff;
+    --glass: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+    color: var(--text-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* Better for vertical scrolling */
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto; /* Allows vertical scrolling only when needed */
+    position: relative;
+    padding: 40px 0; /* Adds some breathing room at the top and bottom */
+}
+
+/* Background Decorations */
+.bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+}
+
+.shape-1 {
+    width: 400px;
+    height: 400px;
+    background: #6200ea;
+    bottom: -100px;
+    left: -100px;
+}
+
+.shape-2 {
+    width: 300px;
+    height: 300px;
+    background: var(--accent-pink);
+    top: -50px;
+    right: -50px;
+    opacity: 0.4;
+}
+
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    z-index: 10;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+.logo span {
+    color: var(--accent-pink);
+}
+
+/* Typography & Layout */
+.main-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: center;
+}
+
+h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+h1 span {
+    display: block;
+    color: var(--accent-pink);
+}
+
+p {
+    opacity: 0.8;
+    margin-bottom: 30px;
+    max-width: 450px;
+}
+
+/* Input Styles */
+textarea {
+    width: 100%;
+    height: 120px;
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 15px;
+    padding: 15px;
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    resize: none;
+    outline: none;
+}
+
+textarea::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+/* Button & UI */
+.btn-primary {
+    background: var(--accent-pink);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 10px 20px rgba(255, 46, 151, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(255, 46, 151, 0.5);
+}
+
+.result-box {
+    margin-top: 30px;
+    font-weight: 300;
+    line-height: 1.6; /* Adds space between the lines of results */
+    color: #ffffff;   /* This makes it pure white */
+    white-space: pre-wrap; /* Keeps your "=" and "-" formatting looking correct */
+}
+
+/* Visual Illustration (Rocket vibe) */
+.image-section {
+    display: flex;
+    justify-content: center;
+}
+
+.floating-card {
+    width: 250px;
+    height: 350px;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.05));
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: float 4s ease-in-out infinite;
+}
+
+.icon-rocket {
+    font-size: 80px;
+    filter: drop-shadow(0 0 20px var(--accent-pink));
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}

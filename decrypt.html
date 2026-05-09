@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CipherLink | Decrypt</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="stars"></div>
+
+    <div class="container">
+        <nav>
+            <div class="logo">Cipher<span>Link</span></div>
+            <div class="menu-icon"><span></span><span></span><span></span></div>
+        </nav>
+
+        <div class="main-content">
+            <div class="text-section">
+                <h1>Decrypt your <span>messages.</span></h1>
+                <p>Enter your encrypted data below to reveal the hidden contents instantly using our secure protocol.</p>
+                
+                <textarea id="inputText" placeholder="Paste your encrypted text here..."></textarea>
+                
+                <div class="actions">
+                    <button class="btn-primary" onclick="decrypt()">Decrypt Now</button>
+                    <div class="social-links">
+                        <small>FOLLOW</small>
+                        <i class="fab fa-facebook"></i>
+                        <i class="fab fa-twitter"></i>
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </div>
+
+                <div id="output" class="result-box"></div>
+            </div>
+
+            <div class="image-section">
+                <div class="floating-card">
+                    <div class="icon-rocket">🚀</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar Cipher - Secure Communications</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2575fc, #6a11cb, #ff5e62, #ff9966);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            overflow: hidden; /* Important for floating stars */
+            position: relative;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+
+        /* --- 1. POPPING STARS SECTION --- */
+        .star {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            pointer-events: none; /* Stops them interfering with clicks */
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+            opacity: 0;
+            animation: popAndFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes popAndFloat {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            20% { opacity: 1; transform: translateY(-20px) scale(1); }
+            80% { opacity: 1; transform: translateY(-80px) scale(1); }
+            100% { transform: translateY(-100px) scale(0); opacity: 0; }
+        }
+
+        /* --- 2. BACKGROUND TEXT SECTION --- */
+        .bg-text {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-10deg);
+            font-size: 15rem; /* Massive size */
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.04); /* Extremely faint/lighter */
+            white-space: nowrap;
+            user-select: none;
+            z-index: 0; /* Behind the card */
+            letter-spacing: -5px;
+        }
+
+        /* --- 3. MAIN CARD SECTION --- */
+        .card {
+            width: 900px;
+            background: rgba(255, 255, 255, 0.95); /* Slightly translucent */
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2; /* Ensures it stays above background text and stars */
+            backdrop-filter: blur(5px); /* adds a subtle blur behind the card */
+        }
+
+        .left {
+            max-width: 450px;
+        }
+
+        h1 {
+            font-size: 48px;
+            color: #3b2ca0;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        /* --- Updated Tagline Styles (Classic Font) --- */
+        .tagline {
+            color: #444;
+            margin-bottom: 40px;
+            font-size: 20px;
+            line-height: 1.6;
+            
+            /* Apply the classic font */
+            font-family: 'Playfair Display', serif; 
+            font-style: italic; /* Adding italic for that sophisticated look */
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        button {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px; /* For an icon later maybe */
+        }
+
+        .encrypt {
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            color: white;
+        }
+
+        .decrypt {
+            background: linear-gradient(90deg, #ff5e62, #ff9966);
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .right {
+            font-size: 160px;
+            user-select: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-text">CAESAR CIPHER</div>
+
+    <div class="star" style="width: 10px; height: 10px; left: 15%; top: 20%; animation-delay: 0s;"></div>
+    <div class="star" style="width: 15px; height: 15px; left: 75%; top: 15%; animation-delay: 2s;"></div>
+    <div class="star" style="width: 8px; height: 8px; left: 30%; top: 70%; animation-delay: 4s;"></div>
+    <div class="star" style="width: 12px; height: 12px; left: 85%; top: 60%; animation-delay: 1s;"></div>
+    <div class="star" style="width: 18px; height: 18px; left: 10%; top: 80%; animation-delay: 6s;"></div>
+    <div class="star" style="width: 10px; height: 10px; left: 60%; top: 85%; animation-delay: 3s;"></div>
+
+    <div class="card">
+        <div class="left">
+            <h1>Caesar Cipher</h1>
+            <div class="tagline">
+                The Enigma starts here.<br>
+                Lock it down or break it open.
+            </div>
+
+            <div class="buttons">
+                <button class="encrypt" onclick="encryptPage()">Encrypt</button>
+                <button class="decrypt" onclick="decryptPage()">Decrypt</button>
+            </div>
+        </div>
+
+        <div class="right">
+            🔐
+        </div>
+    </div>
+
+    <script>
+        function encryptPage() {
+            window.location.href = "encrypt.html";
+        }
+
+        function decryptPage() {
+            window.location.href = "decrypt.html";
+        }
+    </script>
+
+</body>
+</html>
